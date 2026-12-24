@@ -1,0 +1,5 @@
+[build]
+target = "index.html"
+dist = "../../dist"
+# die Seite liegt auf GitHub Pages in einem Unterordner
+public_url = "./"

@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.99.1"
+# thumbv7em hat kein Betriebssystem: nur dafür da, dass die Engine nachweislich keines braucht
+targets = ["wasm32-unknown-unknown", "x86_64-unknown-linux-gnu", "thumbv7em-none-eabihf"]
+components = ["rustfmt", "clippy"]

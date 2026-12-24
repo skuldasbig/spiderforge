@@ -1,0 +1,31 @@
+# Was vom Betriebssystem abhängt, gehört nach spider-app/src/platform.
+disallowed-methods = [
+    "std::env::args",
+    "std::env::args_os",
+    "std::env::current_dir",
+    "std::env::current_exe",
+    "std::env::temp_dir",
+    "std::env::var",
+    "std::env::var_os",
+    "std::fs::copy",
+    "std::fs::create_dir_all",
+    "std::fs::read",
+    "std::fs::read_dir",
+    "std::fs::read_to_string",
+    "std::fs::remove_file",
+    "std::fs::rename",
+    "std::fs::write",
+    "std::process::exit",
+    "std::thread::sleep",
+    "std::thread::spawn",
+    "std::time::Instant::now",
+    "std::time::SystemTime::now",
+]
+disallowed-types = [
+    "std::fs::File",
+    "std::net::TcpStream",
+    "std::process::Command",
+    "std::thread::Builder",
+    "std::time::Instant",
+    "std::time::SystemTime",
+]

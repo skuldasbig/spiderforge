@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/spider-engine", "crates/spider-assets", "crates/spider-app", "crates/spider-testkit"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+spider-engine = { path = "crates/spider-engine" }
+spider-assets = { path = "crates/spider-assets" }
+spider-testkit = { path = "crates/spider-testkit" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# die Listen stehen in clippy.toml; erlaubt ist beides nur in spider-app/src/platform und in Tests
+[workspace.lints.clippy]
+disallowed_methods = "deny"
+disallowed_types = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Bilder rechnen und vergleichen: auch in Tests schnell genug
+[profile.dev]
+opt-level = 1

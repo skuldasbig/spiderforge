@@ -1,0 +1,19 @@
+[package]
+name = "spider-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+libm = "0.2.16"
+
+[dev-dependencies]
+serde_json = "1"
+spider-testkit.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3"

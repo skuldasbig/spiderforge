@@ -1,0 +1,5 @@
+# Zeilenenden auf allen Systemen gleich (die Aufnahmen werden in die Tests eingebettet)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.ttf binary

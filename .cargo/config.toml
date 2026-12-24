@@ -1,0 +1,7 @@
+# WASM-Tests laufen in Node über wasm-bindgen-test-runner (cargo install wasm-bindgen-cli --version <wie Cargo.lock>)
+[target.wasm32-unknown-unknown]
+runner = "wasm-bindgen-test-runner"
+
+# Die C-Laufzeit kommt mit ins Programm: Es läuft, ohne dass jemand etwas installieren muss.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

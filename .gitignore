@@ -1,0 +1,10 @@
+/target
+/dist
+
+# Originaldateien des Spiels gehören nie ins Repository
+*.exe
+*.dll
+*.zip
+*.bmp
+*.wav
+*.sav

@@ -1,0 +1,42 @@
+[package]
+name = "spider-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "spiderforge"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[dependencies]
+spider-assets.workspace = true
+spider-engine.workspace = true
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "links", "wayland", "x11"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cpal = "0.18"
+rfd = "0.18"
+sys-locale = "0.3"
+
+[dev-dependencies]
+serde_json = "1"
+spider-testkit.workspace = true
+egui_kittest = { version = "0.38", features = ["eframe"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioContextState", "AudioDestinationNode", "AudioNode",
+    "AudioScheduledSourceNode", "BaseAudioContext", "Blob", "Document", "Element", "Event", "EventTarget", "File",
+    "FileList", "HtmlAnchorElement", "HtmlCanvasElement", "HtmlElement", "HtmlInputElement", "Location", "Navigator",
+    "Storage", "Url", "Window",
+] }
